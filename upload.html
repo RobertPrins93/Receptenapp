@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recept uploaden — Receptenapp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🍳 Receptenapp</h1>
+    <p class="tagline">Voeg een recept toe in het uniforme formaat.</p>
+    <nav>
+      <a href="index.html">Recepten</a>
+      <a href="upload.html" class="active">➕ Recept uploaden</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="hulp">
+      Vul het formulier in. De website zet je recept automatisch om naar het uniforme JSON-formaat.
+      Daarna kun je het bestand downloaden of direct een pull request aanmaken op GitHub —
+      er worden geen gegevens naar een server gestuurd.
+    </p>
+
+    <form id="recept-formulier" class="formulier">
+      <label for="titel">Titel *</label>
+      <input type="text" id="titel" required placeholder="Bijv. Pasta carbonara">
+
+      <label for="bron">Bron-URL (waar heb je het recept vandaan?)</label>
+      <input type="url" id="bron" placeholder="https://...">
+
+      <label for="porties">Aantal porties</label>
+      <input type="number" id="porties" min="1" placeholder="4">
+
+      <label for="tijd">Bereidingstijd (minuten)</label>
+      <input type="number" id="tijd" min="1" placeholder="20">
+
+      <label for="ingredienten">Ingrediënten * (één per regel)</label>
+      <textarea id="ingredienten" rows="6" required placeholder="200 g pasta&#10;100 g spekblokjes&#10;2 eieren"></textarea>
+
+      <label for="bereiding">Bereiding * (één stap per regel)</label>
+      <textarea id="bereiding" rows="8" required placeholder="Kook de pasta beetgaar.&#10;Bak de spekblokjes uit.&#10;Meng eieren met kaas."></textarea>
+
+      <button type="submit" class="knop">Genereer uniform JSON</button>
+    </form>
+
+    <div class="preview-blok" id="preview-blok" hidden>
+      <h3>Genereerd recept (uniform formaat)</h3>
+      <pre class="preview" id="json-preview"></pre>
+      <div class="actie-knoppen">
+        <button type="button" id="kopieer-knop">📋 Kopieer JSON</button>
+        <button type="button" id="download-knop">⬇️ Download als .json</button>
+        <a id="github-knop" href="#" target="_blank" rel="noopener noreferrer">🔀 Maak pull request op GitHub</a>
+      </div>
+      <p class="hulp">
+        Om het recept live op de site te krijgen: maak een pull request aan met dit bestand onder
+        <code>recipes/</code> en werk <code>recipes/index.json</code> bij. Na merge verschijnt het recept automatisch.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Receptenapp — statische website op GitHub Pages.</p>
+  </footer>
+
+  <script src="upload.js"></script>
+</body>
+</html>

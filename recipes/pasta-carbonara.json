@@ -1,0 +1,23 @@
+{
+  "id": "pasta-carbonara",
+  "titel": "Pasta carbonara",
+  "bron": null,
+  "porties": 4,
+  "bereidingstijd_minuten": 20,
+  "ingredienten": [
+    "400 g spaghetti",
+    "200 g pancetta of spekblokjes",
+    "4 eieren",
+    "100 g Parmezaanse kaas, geraspt",
+    "Zwarte peper",
+    "Zout"
+  ],
+  "bereiding": [
+    "Kook de spaghetti beetgaar in gezouten water.",
+    "Bak de pancetta krokant in een droge pan.",
+    "Klop de eieren met de geraspte kaas en flink wat zwarte peper.",
+    "Giet de pasta af en meng direct met het eimengsel (niet op het vuur, anders stolt het ei).",
+    "Voeg de pancetta toe en serveer met extra kaas en peper."
+  ],
+  "toegevoegd_op": "2025-01-01"
+}

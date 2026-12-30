@@ -1,0 +1,186 @@
+:root {
+  --primair: #c0392b;
+  --primair-donker: #96281b;
+  --achtergrond: #faf6f2;
+  --kaart: #ffffff;
+  --tekst: #2c2c2c;
+  --grijs: #777;
+  --rand: #e8ddd4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--achtergrond);
+  color: var(--tekst);
+  line-height: 1.6;
+}
+
+.site-header {
+  background: var(--primair);
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.site-header h1 { margin: 0; font-size: 2.2rem; }
+.tagline { margin: 0.4rem 0 1rem; opacity: 0.9; }
+
+.site-header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 20px;
+}
+.site-header nav a.active,
+.site-header nav a:hover { background: rgba(255,255,255,0.2); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.zoekbalk input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+}
+
+.aantal { color: var(--grijs); font-size: 0.9rem; }
+
+.recepten-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.recept-kaart {
+  background: var(--kaart);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.recept-kaart:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+.recept-kaart h2 { margin: 0 0 0.5rem; font-size: 1.2rem; color: var(--primair-donker); }
+.meta { color: var(--grijs); font-size: 0.85rem; margin: 0 0 0.6rem; }
+.ingredient-samenvatting {
+  font-size: 0.9rem;
+  color: var(--tekst);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem;
+  overflow-y: auto;
+  z-index: 10;
+}
+.modal-inhoud {
+  background: var(--kaart);
+  border-radius: 12px;
+  max-width: 680px;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+}
+.sluit {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--grijs);
+}
+.sluit:hover { color: var(--primair); }
+
+.modal-inhoud h2 { color: var(--primair-donker); margin-top: 0; }
+.modal-inhoud .meta { margin-bottom: 1rem; }
+.modal-inhoud h3 { margin-bottom: 0.4rem; }
+.modal-inhoud ol li, .modal-inhoud ul li { margin-bottom: 0.4rem; }
+.bron a { color: var(--primair); word-break: break-all; }
+
+.laden, .fout { color: var(--grijs); text-align: center; padding: 2rem; }
+.fout { color: var(--primair); }
+
+.site-footer {
+  text-align: center;
+  color: var(--grijs);
+  font-size: 0.85rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--rand);
+}
+
+/* Uploadpagina */
+.formulier {
+  background: var(--kaart);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.formulier label { display: block; font-weight: 600; margin: 1rem 0 0.3rem; }
+.formulier input, .formulier textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+}
+.formulier textarea { resize: vertical; }
+.formulier .knop {
+  margin-top: 1.25rem;
+  background: var(--primair);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.formulier .knop:hover { background: var(--primair-donker); }
+
+.preview {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.preview-blok { max-width: 680px; margin: 1.5rem auto 0; }
+.preview-blok h3 { margin-bottom: 0.5rem; }
+.actie-knoppen { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+.actie-knoppen a, .actie-knoppen button {
+  background: var(--primair);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.hulp { color: var(--grijs); font-size: 0.9rem; max-width: 680px; margin: 0 auto 1.5rem; }

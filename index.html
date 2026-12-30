@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptenapp — Alle recepten in één formaat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🍳 Receptenapp</h1>
+    <p class="tagline">Alle recepten van het web, uniform opgeslagen en in één formaat getoond.</p>
+    <nav>
+      <a href="index.html" class="active">Recepten</a>
+      <a href="upload.html">➕ Recept uploaden</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="zoekbalk">
+      <input type="search" id="zoekveld" placeholder="Zoek op titel of ingrediënt..." aria-label="Zoek recepten">
+    </div>
+    <p id="aantal-recepten" class="aantal"></p>
+    <div id="recepten-grid" class="recepten-grid">
+      <p class="laden">Recepten laden...</p>
+    </div>
+  </main>
+
+  <div id="recept-modal" class="modal" hidden>
+    <div class="modal-inhoud">
+      <button class="sluit" id="sluit-modal" aria-label="Sluiten">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Receptenapp — statische website op GitHub Pages. Recepten worden uniform opgeslagen als JSON.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
